@@ -1,20 +1,27 @@
 # TransToAny
 
 [![macOS build](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml/badge.svg?branch=main)](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml)
-[![Preview v0.2.1](https://img.shields.io/badge/preview-v0.2.1-d1244f)](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.1/TransToAny-0.2.1-arm64.dmg)
-[![macOS 14+ · Apple Silicon](https://img.shields.io/badge/macOS%2014%2B-Apple%20Silicon-555555?logo=apple)](#first-transfer-in-default-mode)
+[![Preview v0.2.2](https://img.shields.io/badge/preview-v0.2.2-d1244f)](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.2/TransToAny-0.2.2-arm64.dmg)
+[![macOS 15+ · Apple Silicon](https://img.shields.io/badge/macOS%2015%2B-Apple%20Silicon-555555?logo=apple)](#first-transfer-in-default-mode)
 [![Swift + Rust](https://img.shields.io/badge/Swift%20%2B%20Rust-native-F05138)](#build-and-test)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **USB file transfers between Mac and Android.** Browse your phone, send a folder from Finder or save a batch to your Mac. See the current file, transfer speed, time remaining and estimated finish time in one window.
 
-[简体中文](README.zh-CN.md) · [Download 0.2.1 · Apple Silicon](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.1/TransToAny-0.2.1-arm64.dmg) · [All releases](https://github.com/Serenbuild/TransToAny/releases) · [Build history](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml) · [Report an issue](https://github.com/Serenbuild/TransToAny/issues)
+[简体中文](README.zh-CN.md) · [Download 0.2.2 · Apple Silicon](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.2/TransToAny-0.2.2-arm64.dmg) · [All releases](https://github.com/Serenbuild/TransToAny/releases) · [Build history](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml) · [Report an issue](https://github.com/Serenbuild/TransToAny/issues)
 
 ![TransToAny showing a simulated transfer](docs/transtoany-en.png)
 
 ## First transfer in Default mode
 
-1. On **Apple Silicon running macOS 14 or later**, download the DMG from the link above or from [Releases](https://github.com/Serenbuild/TransToAny/releases). To verify it, download `SHA256SUMS.txt` into the same directory and run `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`. Open the DMG and drag TransToAny to Applications. The preview is ad hoc signed and has no Apple notarization. Build from source if you prefer.
+1. On **Apple Silicon running macOS 15 or later**, download the DMG from the link above or from [Releases](https://github.com/Serenbuild/TransToAny/releases). To verify it, download `SHA256SUMS.txt` into the same directory and run `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`. Open the DMG and drag TransToAny to Applications. The preview is ad hoc signed and has no Apple notarization. Build from source if you prefer.
+
+   **First launch.** macOS blocks the app because it is not notarized. To allow it once:
+
+   - Open TransToAny from Applications. When the warning appears, click **Done** (not **Move to Trash**).
+   - Open **System Settings → Privacy & Security**, scroll to **Security** and click **Open Anyway** next to TransToAny. The button stays for about an hour after you try to open the app.
+   - Confirm with **Open Anyway** and your password or Touch ID. Later launches open normally.
+
 2. Quit other phone transfer clients, connect one unlocked phone with a USB data cable and select **File transfer** in Android’s USB notification. Allow access. Choose **EN** in the upper right and click **Reconnect** if needed. No USB debugging, companion app or account is needed to transfer files.
 3. Pick storage on the left. Double-click a folder to open it. Click the folder name above the list to jump to a parent. At the storage root, the name is a simple label.
 4. Drag files or folders in from Finder to upload. To download, select phone items and click **Save to Mac** or double-click a file. Check the save location in the sidebar. Eject when idle.

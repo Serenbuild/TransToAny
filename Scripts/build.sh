@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ "$(uname)" == Darwin ]] || { echo "需要在 macOS 上构建。"; exit 1; }
-export MACOSX_DEPLOYMENT_TARGET=14.0
+export MACOSX_DEPLOYMENT_TARGET=15.0
 export HOMEBREW_NO_AUTO_UPDATE=1
 export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 for tool in swiftc cargo clang brew; do
@@ -26,7 +26,7 @@ cp LICENSE "$res/Notices/TransToAny-MIT.txt"
 brew list --versions libmtp libusb > "$res/Notices/Versions.txt"
 swift Scripts/Icon.swift .build/TransToAny.iconset
 iconutil -c icns .build/TransToAny.iconset -o "$res/TransToAny.icns"
-swiftc -swift-version 5 -target "$arch-apple-macosx14.0" -Osize -whole-module-optimization \
+swiftc -swift-version 5 -target "$arch-apple-macosx15.0" -Osize -whole-module-optimization \
   -import-objc-header Native/TransToAny.h App/*.swift .build/usb.o target/release/libtranstoany.a \
   -L"$mtp/lib" -lmtp -framework SwiftUI -framework AppKit -framework CoreFoundation \
   -Xlinker -dead_strip -Xlinker -headerpad_max_install_names -o "$bin"
