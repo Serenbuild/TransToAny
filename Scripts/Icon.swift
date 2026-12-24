@@ -37,9 +37,9 @@ for size in [16, 32, 128, 256, 512] {
       c.translateBy(x: 1024, y: 1024)
       c.rotate(by: .pi)
     }
-    // Accent dot, outside the arrows at the top left.
+    // Accent dot, halfway between the arrows and the rounded corner.
     c.setFillColor(NSColor(srgbRed: 1, green: 0.86, blue: 0.90, alpha: 1).cgColor)
-    c.fillEllipse(in: CGRect(x: 228 - dot, y: 796 - dot, width: 2 * dot, height: 2 * dot))
+    c.fillEllipse(in: CGRect(x: 256 - dot, y: 768 - dot, width: 2 * dot, height: 2 * dot))
     NSGraphicsContext.restoreGraphicsState()
     let filename = "icon_\(size)x\(size)" + (scale == 2 ? "@2x" : "") + ".png"
     try bmp.representation(using: .png, properties: [:])!.write(
