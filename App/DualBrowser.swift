@@ -118,7 +118,6 @@ extension Browser {
         paneFooter(local, items, selected).disabled(!ready)
       } else {
         VStack(spacing: 15) {
-          Image(systemName: "cable.connector").font(.system(size: 32)).foregroundStyle(skin.action)
           Text(t("解锁手机并选择 USB「文件传输」", "Unlock your phone and choose USB File transfer"))
             .multilineTextAlignment(.center)
           if !w.failure.isEmpty && w.failure != "absent" {

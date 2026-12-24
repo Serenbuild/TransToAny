@@ -189,7 +189,6 @@ import SwiftUI
         .bottom, 13)
       Divider()
       HStack {
-        Image(systemName: "cable.connector")
         Text("TransToAny  v0.2.2")
         Spacer()
         if w.connected {
@@ -330,12 +329,6 @@ import SwiftUI
   }
   var onboarding: some View {
     VStack(spacing: 19) {
-      ZStack {
-        Circle().fill(skin.tint).frame(width: 124, height: 124)
-        Image(systemName: "iphone.and.arrow.forward").font(.system(size: 38, weight: .medium))
-          .foregroundStyle(skin.onAction).frame(width: 76, height: 76)
-          .background(skin.gradient, in: RoundedRectangle(cornerRadius: 24))
-      }
       Text(
         w.idle
           ? t("连接你的 Android 手机", "Connect your Android phone")
