@@ -1,20 +1,27 @@
 # TransToAny
 
 [![macOS build](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml/badge.svg?branch=main)](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml)
-[![Preview v0.2.1](https://img.shields.io/badge/preview-v0.2.1-d1244f)](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.1/TransToAny-0.2.1-arm64.dmg)
-[![macOS 14+ · Apple Silicon](https://img.shields.io/badge/macOS%2014%2B-Apple%20Silicon-555555?logo=apple)](https://github.com/Serenbuild/TransToAny/blob/main/README.zh-CN.md#默认版第一次传输)
+[![Preview v0.2.2](https://img.shields.io/badge/preview-v0.2.2-d1244f)](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.2/TransToAny-0.2.2-arm64.dmg)
+[![macOS 15+ · Apple Silicon](https://img.shields.io/badge/macOS%2015%2B-Apple%20Silicon-555555?logo=apple)](https://github.com/Serenbuild/TransToAny/blob/main/README.zh-CN.md#默认版第一次传输)
 [![Swift + Rust](https://img.shields.io/badge/Swift%20%2B%20Rust-native-F05138)](https://github.com/Serenbuild/TransToAny/blob/main/README.zh-CN.md#构建与测试)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **用一根 USB 数据线，在 Mac 和 Android 手机之间互传文件。** 从访达拖入整个文件夹，或把手机里的照片批量存到 Mac。传输时可以看到当前文件、整体进度、速度、预计剩余时间和完成时刻。
 
-[English](README.md) · [下载 0.2.1 · Apple Silicon](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.1/TransToAny-0.2.1-arm64.dmg) · [全部版本](https://github.com/Serenbuild/TransToAny/releases) · [构建记录](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml) · [反馈问题](https://github.com/Serenbuild/TransToAny/issues)
+[English](README.md) · [下载 0.2.2 · Apple Silicon](https://github.com/Serenbuild/TransToAny/releases/download/v0.2.2/TransToAny-0.2.2-arm64.dmg) · [全部版本](https://github.com/Serenbuild/TransToAny/releases) · [构建记录](https://github.com/Serenbuild/TransToAny/actions/workflows/macos.yml) · [反馈问题](https://github.com/Serenbuild/TransToAny/issues)
 
 ![模拟手机传输界面](docs/transtoany-rose.png)
 
 ## 默认版第一次传输
 
-1. 适用于 **Apple Silicon 和 macOS 14 及以上版本**。通过上方链接或 [Releases](https://github.com/Serenbuild/TransToAny/releases) 页面下载 DMG。需要校验时，把 `SHA256SUMS.txt` 下载到同一目录，运行 `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`。打开 DMG，把应用拖进「应用程序」。预览版采用临时签名，未经 Apple 公证。也可以从源码构建。
+1. 适用于 **Apple Silicon 和 macOS 15 及以上版本**。通过上方链接或 [Releases](https://github.com/Serenbuild/TransToAny/releases) 页面下载 DMG。需要校验时，把 `SHA256SUMS.txt` 下载到同一目录，运行 `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`。打开 DMG，把应用拖进「应用程序」。预览版采用临时签名，未经 Apple 公证。也可以从源码构建。
+
+   **首次打开。** 应用未经公证，macOS 会拦下它。按下面步骤放行一次即可：
+
+   - 从「应用程序」打开 TransToAny，出现警告时点「完成」（不要点「移到废纸篓」）。
+   - 打开「系统设置 → 隐私与安全性」，滚动到「安全性」，点 TransToAny 旁边的「仍要打开」。这个按钮在尝试打开后约一小时内显示。
+   - 再次确认「仍要打开」，并输入密码或使用触控 ID。以后即可正常打开。
+
 2. 退出其他占用手机的传输工具，用数据线连接 Mac，解锁手机，在 USB 通知中选择「文件传输」并允许访问。必要时点击「重新连接」。传输无需账号、手机端应用或 USB 调试。
 3. 在左侧选择存储设备，双击文件夹进入。点击列表上方的文件夹名，可跳转到任意上级目录。根目录只显示存储名称。
 4. 从访达拖入文件或文件夹即可发送。下载前先看左下角的保存位置，选中手机文件后点击「存到 Mac」，也可以双击单个文件下载。传输结束后点左下角的推出按钮断开。

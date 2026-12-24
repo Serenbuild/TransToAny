@@ -186,7 +186,7 @@ import SwiftUI
       Divider()
       HStack {
         Image(systemName: "cable.connector")
-        Text("TransToAny  v0.2.1")
+        Text("TransToAny  v0.2.2")
         Spacer()
         if w.connected {
           Button {
