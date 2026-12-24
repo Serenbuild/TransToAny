@@ -1,0 +1,22 @@
+TransToAny — Copyright (c) 2026 Seren. MIT License.
+See TransToAny-MIT.txt in the app or LICENSE at the repository root.
+
+The macOS build dynamically links libmtp and libusb, distributed under the
+GNU Lesser General Public License (LGPL-2.1-or-later, see LGPL-2.1.txt). The libraries remain
+replaceable. The build records local formula versions in Versions.txt.
+
+libmtp — Linus Walleij, Richard A. Low, Ted Bullock, Florent Mertens and contributors
+https://github.com/libmtp/libmtp
+https://formulae.brew.sh/formula/libmtp
+
+libusb — libusb project contributors
+https://github.com/libusb/libusb
+https://formulae.brew.sh/formula/libusb
+
+Homebrew formulae point to upstream source archives. The application package
+uses private copies of the dynamic libraries with adjusted Mach-O install names
+and ad hoc signatures. Rebuild with Scripts/build.sh to replace the libraries.
+
+Theme colors and interaction references from LaunchAnything by Seren (MIT).
+Architecture reference only: OpenMTP by Ganesh Rathinavel (MIT), https://github.com/ganeshrvel/openmtp
+No OpenMTP code or binaries are included.

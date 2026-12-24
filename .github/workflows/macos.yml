@@ -1,0 +1,60 @@
+name: Build TransToAny
+on:
+  push:
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    name: Apple Silicon · Swift + Rust
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Report commit privacy without printing addresses
+        run: |
+          git log --all --format='%ae%n%ce' | awk '!/^noreply@github\.com$/ && !/@(users\.)?noreply\.github\.com$/ {other++} END {print "Non-noreply address count",other+0}'
+      - name: Check native build environment
+        run: |
+          test "$(uname -m)" = arm64
+          swiftc --version
+          cargo --version
+          brew install libmtp
+      - name: Collect corresponding library source archives
+        run: |
+          mkdir -p .build/sources
+          for lib in libmtp libusb; do
+            brew fetch --build-from-source "$lib"
+            cp -L "$(brew --cache --build-from-source "$lib")" .build/sources/
+            cp "$(brew --prefix "$lib")/.brew/$lib.rb" .build/sources/
+          done
+          brew list --versions libmtp libusb > .build/sources/Versions.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: Library-sources
+          path: .build/sources/*
+          if-no-files-found: error
+      - name: Test, build and verify disk image
+        run: bash Scripts/build.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: TransToAny
+          path: |
+            dist/TransToAny.dmg
+            dist/TransToAny.dmg.sha256
+          if-no-files-found: error
+          compression-level: 0
+      - name: Check the three native themes with a simulated device
+        run: bash Scripts/window-check.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: TransToAny-Interface
+          path: .build/previews/*.png
+          if-no-files-found: error

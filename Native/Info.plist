@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>TransToAny</string>
+<key>CFBundleName</key><string>TransToAny</string>
+<key>CFBundleDisplayName</key><string>TransToAny</string>
+<key>CFBundleIdentifier</key><string>dev.serenbuild.transtoany</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>CFBundleLocalizations</key><array><string>zh_CN</string><string>en</string></array>
+<key>CFBundleIconFile</key><string>TransToAny.icns</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSHumanReadableCopyright</key><string>Copyright © 2026 Seren. MIT License.</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSDownloadsFolderUsageDescription</key><string>将你选中的手机文件保存到下载文件夹，或将本地文件发送到手机。</string>
+<key>NSRemovableVolumesUsageDescription</key><string>读取或保存你指定的传输文件。</string>
+</dict></plist>
