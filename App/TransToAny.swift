@@ -104,9 +104,13 @@ import SwiftUI
   var sidebar: some View {
     VStack(alignment: .leading, spacing: 6) {
       HStack(spacing: 10) {
-        Image(systemName: "arrow.left.arrow.right").font(.system(size: 17, weight: .bold))
+        Image(systemName: "arrow.left.arrow.right").font(.system(size: 14, weight: .semibold))
+          .scaleEffect(x: -1)  // match the app icon: the top arrow points right
           .frame(width: 36, height: 36).foregroundStyle(skin.onAction)
           .background(skin.gradient, in: RoundedRectangle(cornerRadius: 11))
+          .overlay(alignment: .topLeading) {
+            Circle().fill(skin.onAction.opacity(0.75)).frame(width: 4, height: 4).padding(5.5)
+          }
           .shadow(color: skin.action.opacity(0.16), radius: 5, y: 3)
         HStack(spacing: 0) {
           Text("Trans")
