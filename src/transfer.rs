@@ -1,5 +1,23 @@
 use super::*;
-use std::os::unix::fs::OpenOptionsExt;
+use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+
+#[derive(PartialEq, Eq)]
+struct SourceStamp(u64, u64, u64, i64, i64, i64, i64);
+
+impl SourceStamp {
+    fn read(m: &fs::Metadata) -> Self {
+        Self(m.dev(), m.ino(), m.len(), m.mtime(), m.mtime_nsec(), m.ctime(), m.ctime_nsec())
+    }
+
+    fn verify(&self, file: &File) -> Result<()> {
+        let m = file.metadata().map_err(io)?;
+        if m.is_file() && self == &Self::read(&m) {
+            Ok(())
+        } else {
+            Err("changed".into())
+        }
+    }
+}
 use std::sync::atomic::AtomicU64;
 
 fn io(_: std::io::Error) -> String {
@@ -13,6 +31,7 @@ fn label(path: &Path) -> Result<&str> {
 #[derive(Default)]
 struct Plan {
     // Directories precede their children, including empty directories.
+    sources: std::collections::VecDeque<SourceStamp>,
     entries: Vec<(PathBuf, Item)>,
     bytes: u64,
     count: u64,
@@ -41,6 +60,7 @@ impl Plan {
         if !m.is_dir() && !m.is_file() {
             return Err(format!("link|{name}"));
         }
+        if m.is_file() { self.sources.push_back(SourceStamp::read(&m)); }
         self.add(
             path.to_owned(),
             Item {
@@ -57,7 +77,7 @@ impl Plan {
             for e in fs::read_dir(path).map_err(io)? {
                 let child = e.map_err(io)?.path();
                 let n = label(&child)?;
-                if n == ".DS_Store" || n.starts_with("._") {
+                if n == ".DS_Store" && child.symlink_metadata().map_err(io)?.is_file() {
                     continue;
                 }
                 ensure_new(&mut names, n)?;
@@ -199,10 +219,8 @@ impl Device {
                 .custom_flags(nofollow)
                 .open(&path)
                 .map_err(io)?;
-            let m = f.metadata().map_err(io)?;
-            if !m.is_file() || m.len() != item.bytes {
-                return Err("changed".into());
-            }
+            let stamp = plan.sources.pop_front().ok_or("changed")?;
+            stamp.verify(&f)?;
             index += 1;
             sink.send(4, &item.name, index, plan.count, 0, 0);
             meter.size = item.bytes;
@@ -227,6 +245,7 @@ impl Device {
                     item.name
                 ));
             }
+            stamp.verify(&f)?;
             meter.report(item.bytes, true);
             meter.completed += item.bytes;
             sink.send(7, &item.name, index, item.bytes, 0, 0);
@@ -322,15 +341,31 @@ mod tests {
         assert!(ensure_new(&mut seen, "movie.mp4").is_err());
     }
     #[test]
+    fn same_length_replacement_is_rejected() {
+        let d = temp();
+        let path = d.join("source");
+        fs::write(&path, b"old").unwrap();
+        let mut plan = Plan::default();
+        plan.local(&path, 0).unwrap();
+        let stamp = plan.sources.front().unwrap();
+        stamp.verify(&File::open(&path).unwrap()).unwrap();
+        fs::rename(&path, d.join("original")).unwrap();
+        fs::write(&path, b"new").unwrap();
+        assert!(stamp.verify(&File::open(&path).unwrap()).is_err());
+        fs::remove_dir_all(d).unwrap();
+    }
+    #[test]
     fn recursive_plan() {
         let d = temp();
         fs::create_dir(d.join("子目录")).unwrap();
         fs::write(d.join("子目录/.DS_Store"), "skip").unwrap();
         fs::write(d.join("子目录/001"), "abcd").unwrap();
+        fs::create_dir(d.join("._draft")).unwrap();
+        fs::write(d.join("._draft/._notes"), "xy").unwrap();
         fs::write(d.join("空"), "").unwrap();
         let mut plan = Plan::default();
         plan.local(&d, 0).unwrap();
-        assert_eq!((plan.entries.len(), plan.count, plan.bytes), (4, 2, 4));
+        assert_eq!((plan.entries.len(), plan.count, plan.bytes), (6, 3, 6));
         std::os::unix::fs::symlink(&d, d.join("loop")).unwrap();
         assert!(Plan::default().local(&d, 0).is_err());
         fs::remove_dir_all(d).unwrap();
