@@ -58,10 +58,26 @@ struct Item {
 struct Rows {
     items: Vec<Item>,
     invalid: bool,
+    ids: HashSet<u32>,
+    issue: Option<&'static str>,
 }
 extern "C" fn collect(ctx: Handle, id: u32, name: *const c_char, bytes: u64, time: u64, dir: i32) {
     let rows = unsafe { &mut *(ctx as *mut Rows) };
-    match unsafe { CStr::from_ptr(name) }.to_str() {
+    if rows.invalid || rows.issue.is_some() { return; }
+    if rows.items.len() >= 200_000 {
+        rows.issue = Some("limit");
+        return;
+    }
+    if name.is_null() || id == u32::MAX || !rows.ids.insert(id) {
+        rows.issue = Some("listing");
+        return;
+    }
+    let raw = unsafe { CStr::from_ptr(name) };
+    if raw.to_bytes().len() > 4096 {
+        rows.issue = Some("limit");
+        return;
+    }
+    match raw.to_str() {
         Ok(n) => rows.items.push(Item {
             id,
             name: n.into(),
@@ -125,6 +141,7 @@ impl Device {
             unsafe { usb_info(ptr, collect, (&mut rows as *mut Rows).cast()) },
             "locked",
         )?;
+        if rows.invalid || rows.issue.is_some() { return Err("locked".into()); }
         for i in rows.items {
             if i.id != 0 {
                 device.1.insert(i.id);
@@ -149,6 +166,8 @@ impl Device {
             unsafe { usb_list(self.0, s, p, collect, (&mut r as *mut Rows).cast()) },
             "listing",
         )?;
+        if let Some(issue) = r.issue { return Err(issue.into()); }
+        if r.ids.contains(&0) { return Err("listing".into()); }
         if r.invalid {
             return Err("encoding".into());
         }
@@ -261,5 +280,24 @@ pub unsafe extern "C" fn transtoany_run(
             sink.send(6, &msg, 0, 0, 0, 0);
             -1
         }
+    }
+}
+
+#[cfg(test)]
+mod metadata_tests {
+    use super::*;
+
+    #[test]
+    fn rejects_duplicate_ids_and_missing_metadata() {
+        let name = CString::new("photo").unwrap();
+        let mut rows = Rows::default();
+        let ctx = (&mut rows as *mut Rows).cast();
+        collect(ctx, 1, name.as_ptr(), 9, 0, 0);
+        collect(ctx, 1, name.as_ptr(), 10, 0, 0);
+        assert_eq!(rows.issue, Some("listing"));
+        assert_eq!(rows.items.len(), 1);
+        let mut other = Rows::default();
+        collect((&mut other as *mut Rows).cast(), 2, std::ptr::null(), 0, 0, 0);
+        assert_eq!(other.issue, Some("listing"));
     }
 }
